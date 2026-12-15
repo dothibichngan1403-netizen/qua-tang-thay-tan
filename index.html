@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Món quà gửi tặng đến Thầy Tân - Chúc Thầy Tân sức khoẻ</title>
+  <meta name="description" content="Món quà tri ân cảm xúc gửi tặng đến Thầy Tân (Giảng viên Đại học Bách Khoa TP.HCM) — Chúc Thầy luôn dồi dào sức khỏe, bình an và hạnh phúc. Người gửi: Ngân Đỗ." />
+  <meta property="og:title" content="Món quà gửi tặng đến Thầy Tân - Chúc Thầy Tân sức khoẻ" />
+  <meta property="og:description" content="Thiệp quà tặng tri ân 6 Trang Lộc Đại Cát Đại Lợi gửi đến Thầy Tân từ Ngân Đỗ." />
+  <meta property="og:image" content="assets/images/hero-portrait.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Bảng màu Kem Vàng Ánh Nắng - Nâu Trầm Ấm - Xanh Lục Bảo - Ánh Kim */
+      --cream-bg: #FFFDF7;
+      --cream-soft: #FAF2E1;
+      --cream-warm: #F4E6C8;
+      --brown-deep: #3A2518;
+      --brown-mid: #5A3C29;
+      --brown-soft: #7B5A42;
+      --emerald-deep: #145345;
+      --emerald-mid: #1D6E5C;
+      --emerald-soft: #E6F2EE;
+      --gold-main: #C7963A;
+      --gold-bright: #E2B862;
+      --gold-pale: #F5E2B4;
+      --card-bg: rgba(255, 253, 248, 0.92);
+      --border-gold: rgba(199, 150, 58, 0.36);
+      --shadow-warm: 0 18px 45px rgba(58, 37, 24, 0.10);
+      --shadow-card: 0 10px 30px rgba(58, 37, 24, 0.08);
+      --font-scale: 1;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(18px * var(--font-scale));
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 15% 10%, #FFFDF7 0%, #FAF1DE 52%, #F3E4C6 100%);
+      color: var(--brown-deep);
+      line-height: 1.78;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Ambient 4D Golden Dust Canvas */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+    }
+
+    /* ==================== WELCOME OVERLAY ==================== */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 246, 222, 0.96) 0%, rgba(247, 232, 198, 0.98) 48%, rgba(22, 74, 61, 0.97) 100%);
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.05s;
+    }
+
+    .welcome-overlay.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-glow {
+      position: absolute;
+      width: min(760px, 95vw);
+      height: min(760px, 95vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 184, 98, 0.38) 0%, rgba(226, 184, 98, 0.08) 48%, transparent 72%);
+      animation: breatheGlow 4.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes breatheGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .welcome-card {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      width: 100%;
+      background: linear-gradient(155deg, rgba(255, 253, 248, 0.97) 0%, rgba(251, 242, 223, 0.96) 100%);
+      border: 2px solid rgba(199, 150, 58, 0.55);
+      border-radius: 30px;
+      padding: clamp(28px, 5vw, 52px) clamp(22px, 5vw, 46px);
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(20, 62, 50, 0.28), inset 0 0 0 8px rgba(255, 253, 247, 0.75);
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 22px;
+      border: 1px dashed rgba(199, 150, 58, 0.45);
+      pointer-events: none;
+    }
+
+    .welcome-emblem {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+      border: 3px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(20, 83, 69, 0.28);
+      font-size: 36px;
+      color: var(--gold-pale);
+    }
+
+    .welcome-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(20, 83, 69, 0.18);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .welcome-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 4.2vw, 2.35rem);
+      line-height: 1.32;
+      color: var(--brown-deep);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .welcome-subtitle {
+      font-size: 0.98rem;
+      color: var(--brown-mid);
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    .open-gift-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 36px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFFDF7;
+      background: linear-gradient(135deg, var(--emerald-deep) 0%, #1F7662 52%, var(--gold-main) 100%);
+      background-size: 180% 180%;
+      border: 2px solid var(--gold-pale);
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(20, 83, 69, 0.34), 0 0 0 0 rgba(226, 184, 98, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.4s ease;
+      animation: pulseButton 2.5s infinite;
+    }
+
+    .open-gift-btn:hover,
+    .open-gift-btn:focus-visible {
+      transform: translateY(-3px) scale(1.02);
+      background-position: 100% 50%;
+      box-shadow: 0 18px 40px rgba(20, 83, 69, 0.42);
+      outline: none;
+    }
+
+    @keyframes pulseButton {
+      0% { box-shadow: 0 14px 34px rgba(20, 83, 69, 0.34), 0 0 0 0 rgba(226, 184, 98, 0.55); }
+      70% { box-shadow: 0 14px 34px rgba(20, 83, 69, 0.34), 0 0 0 16px rgba(226, 184, 98, 0); }
+      100% { box-shadow: 0 14px 34px rgba(20, 83, 69, 0.34), 0 0 0 0 rgba(226, 184, 98, 0); }
+    }
+
+    .welcome-note {
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--brown-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Warm light burst when opening */
+    .light-bloom {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(255, 245, 210, 0.92) 0%, rgba(226, 184, 98, 0.45) 42%, transparent 75%);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .light-bloom.active {
+      opacity: 1;
+      transform: scale(2.2);
+    }
+
+    /* ==================== FLOATING TOOLBAR ==================== */
+    .floating-toolbar {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 6px 10px;
+      box-shadow: 0 12px 32px rgba(58, 37, 24, 0.18);
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(199, 150, 58, 0.35);
+      background: #FFFDF8;
+      color: var(--brown-deep);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--cream-warm);
+      border-color: var(--gold-main);
+    }
+
+    .tool-btn.music-btn {
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+      color: #FFFDF7;
+      border-color: var(--emerald-deep);
+      padding: 6px 15px;
+    }
+
+    .tool-btn.music-btn.muted {
+      background: #F4EDE0;
+      color: var(--brown-mid);
+      border-color: rgba(123, 90, 66, 0.35);
+    }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .music-bars span {
+      width: 3px;
+      background: var(--gold-pale);
+      border-radius: 2px;
+      height: 5px;
+      transition: height 0.2s;
+    }
+
+    .music-btn:not(.muted) .music-bars span:nth-child(1) { animation: barEq 0.75s infinite alternate; }
+    .music-btn:not(.muted) .music-bars span:nth-child(2) { animation: barEq 0.55s 0.2s infinite alternate; }
+    .music-btn:not(.muted) .music-bars span:nth-child(3) { animation: barEq 0.85s 0.1s infinite alternate; }
+
+    .music-btn.muted .music-bars span {
+      background: var(--brown-soft);
+      height: 4px;
+    }
+
+    @keyframes barEq {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    /* ==================== STICKY 6-LOC NAVIGATION ==================== */
+    .loc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 253, 247, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(199, 150, 58, 0.26);
+      padding: 10px 16px;
+    }
+
+    .loc-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .loc-nav-inner::-webkit-scrollbar { display: none; }
+
+    .loc-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brown-mid);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .loc-pill:hover,
+    .loc-pill.active {
+      color: #FFFDF7;
+      background: var(--emerald-deep);
+      border-color: var(--gold-bright);
+    }
+
+    /* ==================== LAYOUT & SECTIONS ==================== */
+    main {
+      position: relative;
+      z-index: 5;
+    }
+
+    .loc-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(56px, 8vw, 96px) 20px;
+      position: relative;
+    }
+
+    .section-divider {
+      max-width: 320px;
+      height: 2px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent, var(--gold-main), var(--emerald-mid), var(--gold-main), transparent);
+      opacity: 0.55;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 44px;
+    }
+
+    .loc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald-deep);
+      background: linear-gradient(135deg, #E8F4F0, #FBF1DA);
+      border: 1px solid rgba(199, 150, 58, 0.45);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      line-height: 1.28;
+      color: var(--brown-deep);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      font-size: 1.02rem;
+      color: var(--brown-mid);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================== TRANG LỘC I: HERO ==================== */
+    .hero-card {
+      background: linear-gradient(145deg, rgba(255, 253, 248, 0.96) 0%, rgba(250, 241, 222, 0.94) 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 32px;
+      padding: clamp(26px, 4.5vw, 54px);
+      box-shadow: var(--shadow-warm);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(28px, 4.5vw, 52px);
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 184, 98, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.26;
+      color: var(--brown-deep);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero-title .highlight {
+      color: var(--emerald-deep);
+    }
+
+    .hero-intro {
+      font-size: 1.03rem;
+      color: var(--brown-mid);
+      margin-bottom: 24px;
+    }
+
+    .hero-meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 14px;
+      background: #FFFDF8;
+      border: 1px solid rgba(199, 150, 58, 0.34);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--brown-deep);
+      box-shadow: 0 4px 12px rgba(58, 37, 24, 0.05);
+    }
+
+    .hero-sender-line {
+      font-size: 0.94rem;
+      color: var(--brown-soft);
+      border-left: 4px solid var(--gold-main);
+      padding-left: 14px;
+    }
+
+    .hero-sender-line strong {
+      color: var(--emerald-deep);
+    }
+
+    /* Portrait 3D Frame */
+    .hero-portrait-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      perspective: 1000px;
+    }
+
+    .portrait-art-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background: #FFFDF9;
+      padding: 14px;
+      border-radius: 26px;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 22px 50px rgba(58, 37, 24, 0.18);
+      transition: transform 0.35s ease;
+      transform-style: preserve-3d;
+    }
+
+    .portrait-art-frame img.main-portrait {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 18px;
+      display: block;
+    }
+
+    .portrait-caption-bar {
+      margin-top: 12px;
+      text-align: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brown-deep);
+    }
+
+    .portrait-caption-sub {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--emerald-deep);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .bk-crest-badge {
+      position: absolute;
+      top: -16px;
+      right: -14px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--gold-bright);
+      padding: 4px;
+      box-shadow: 0 10px 24px rgba(20, 83, 69, 0.24);
+      overflow: hidden;
+    }
+
+    .bk-crest-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* ==================== TRANG LỘC II: HÀNH TRÌNH ==================== */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .vintage-frame-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .art-mat {
+      background: linear-gradient(145deg, #FBF4E4, #F2E4C6);
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(199, 150, 58, 0.42);
+      display: inline-block;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: inset 0 2px 10px rgba(58, 37, 24, 0.08);
+    }
+
+    .art-mat img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .vintage-caption {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--brown-mid);
+    }
+
+    .vintage-caption strong {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--emerald-deep);
+      margin-bottom: 4px;
+    }
+
+    .milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .milestone-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-gold);
+      border-left: 5px solid var(--emerald-deep);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .milestone-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(58, 37, 24, 0.12);
+    }
+
+    .milestone-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-main);
+      margin-bottom: 6px;
+    }
+
+    .milestone-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.24rem;
+      color: var(--brown-deep);
+      margin-bottom: 8px;
+    }
+
+    .milestone-card p {
+      font-size: 0.96rem;
+      color: var(--brown-mid);
+    }
+
+    /* ==================== TRANG LỘC III: ĐAM MÊ & CẢM HỨNG ==================== */
+    .passion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .passion-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .passion-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(58, 37, 24, 0.13);
+    }
+
+    .passion-img-box {
+      background: linear-gradient(145deg, #FBF4E5, #F1E3C4);
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(199, 150, 58, 0.35);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 235px;
+      overflow: hidden;
+    }
+
+    .passion-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      cursor: zoom-in;
+      transition: transform 0.35s ease;
+    }
+
+    .passion-card:hover .passion-img-box img {
+      transform: scale(1.03);
+    }
+
+    .passion-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      background: var(--emerald-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      align-self: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .passion-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.22rem;
+      color: var(--brown-deep);
+      margin-bottom: 10px;
+    }
+
+    .passion-card p {
+      font-size: 0.94rem;
+      color: var(--brown-mid);
+    }
+
+    /* ==================== TRANG LỘC KỶ NIỆM: GALLERY KHUNG TRANH THÔNG MINH ==================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .gallery-item {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 44px rgba(58, 37, 24, 0.14);
+    }
+
+    /* Smart Art Frame: giữ kích thước vừa vặn thanh lịch, không kéo giãn vỡ ảnh */
+    .smart-frame {
+      position: relative;
+      background: linear-gradient(145deg, #FCF6E9, #EFE0BF);
+      border: 2px solid rgba(199, 150, 58, 0.5);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: inset 0 0 0 4px rgba(255, 253, 248, 0.85), 0 6px 18px rgba(58, 37, 24, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 290px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .smart-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(58, 37, 24, 0.14);
+      transition: transform 0.38s ease;
+    }
+
+    .gallery-item:hover .smart-frame img {
+      transform: scale(1.03);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(20, 83, 69, 0.86);
+      color: #FFFDF7;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .gallery-meta {
+      padding: 14px 4px 4px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-main);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .gallery-meta h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--brown-deep);
+      margin-bottom: 6px;
+    }
+
+    .gallery-meta p {
+      font-size: 0.9rem;
+      color: var(--brown-mid);
+    }
+
+    /* ==================== TRANG LỘC V: LỜI CHÚC TRI ÂN ==================== */
+    .letter-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      background: linear-gradient(165deg, #FFFDF9 0%, #FBF3E1 100%);
+      border: 2px solid rgba(199, 150, 58, 0.56);
+      border-radius: 30px;
+      padding: clamp(28px, 5vw, 58px) clamp(24px, 5vw, 56px);
+      box-shadow: var(--shadow-warm), inset 0 0 0 10px rgba(255, 253, 247, 0.8);
+      position: relative;
+    }
+
+    .letter-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed rgba(199, 150, 58, 0.42);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .letter-salutation {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      margin-bottom: 20px;
+    }
+
+    .letter-body p {
+      font-size: 1.03rem;
+      color: var(--brown-deep);
+      margin-bottom: 18px;
+      text-align: justify;
+    }
+
+    .blessing-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 26px 0 30px;
+    }
+
+    .blessing-box {
+      background: rgba(255, 253, 247, 0.88);
+      border: 1px solid rgba(20, 83, 69, 0.22);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .blessing-box strong {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.06rem;
+      color: var(--emerald-deep);
+      margin-bottom: 4px;
+    }
+
+    .blessing-box span {
+      font-size: 0.86rem;
+      color: var(--brown-soft);
+    }
+
+    .letter-signature {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(199, 150, 58, 0.35);
+      text-align: right;
+    }
+
+    .letter-signature .sign-label {
+      font-size: 0.92rem;
+      color: var(--brown-soft);
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    .letter-signature .sign-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      line-height: 1.15;
+    }
+
+    /* ==================== TRANG LỘC VI: KẾT NỐI & LỜI HẸN ==================== */
+    .connect-card {
+      background: linear-gradient(135deg, #145345 0%, #1C6958 55%, #2C4A3E 100%);
+      color: #FFFDF7;
+      border-radius: 32px;
+      border: 2px solid var(--gold-bright);
+      padding: clamp(34px, 5vw, 62px) clamp(24px, 5vw, 48px);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(20, 83, 69, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .connect-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 184, 98, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .connect-card .loc-badge {
+      background: rgba(255, 253, 247, 0.14);
+      color: var(--gold-pale);
+      border-color: rgba(245, 226, 180, 0.45);
+    }
+
+    .connect-card .section-title {
+      color: #FFFDF7;
+    }
+
+    .connect-card .section-lead {
+      color: rgba(255, 253, 247, 0.9);
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    .fb-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+      color: #2A190E;
+      font-weight: 800;
+      font-size: 1.04rem;
+      text-decoration: none;
+      border: 2px solid #FFF3D4;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .fb-cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+    }
+
+    .connect-secondary-actions {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 226, 180, 0.45);
+      background: rgba(255, 253, 247, 0.1);
+      color: #FFFDF7;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255, 253, 247, 0.22);
+    }
+
+    .footer-sign {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(245, 226, 180, 0.25);
+      font-size: 0.88rem;
+      color: rgba(255, 253, 247, 0.82);
+    }
+
+    /* ==================== LIGHTBOX MODAL ==================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(24, 16, 10, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-pale);
+      background: rgba(58, 37, 24, 0.75);
+      color: #FFFDF7;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .lightbox img {
+      max-width: min(92vw, 960px);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lightbox-caption {
+      margin-top: 16px;
+      max-width: 720px;
+      text-align: center;
+      color: #FFFDF7;
+      font-size: 0.98rem;
+    }
+
+    /* ==================== RESPONSIVE MOBILE (390x844 & SMALL SCREENS) ==================== */
+    @media (max-width: 960px) {
+      .hero-card,
+      .journey-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-portrait-wrap {
+        order: -1;
+      }
+
+      .passion-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      html {
+        font-size: calc(17px * var(--font-scale));
+      }
+
+      .floating-toolbar {
+        top: auto;
+        bottom: 12px;
+        right: 12px;
+        left: 12px;
+        justify-content: space-between;
+        padding: 7px 10px;
+      }
+
+      .loc-nav-inner {
+        justify-content: flex-start;
+        padding-right: 12px;
+      }
+
+      .bk-crest-badge {
+        width: 58px;
+        height: 58px;
+        top: -12px;
+        right: -8px;
+      }
+
+      .passion-grid,
+      .gallery-grid,
+      .blessing-trio {
+        grid-template-columns: 1fr;
+      }
+
+      .loc-section {
+        padding: 44px 16px;
+      }
+
+      main {
+        padding-bottom: 72px;
+      }
+
+      .hero-card {
+        padding: 24px 18px;
+        border-radius: 24px;
+      }
+
+      .portrait-art-frame {
+        max-width: 280px;
+      }
+
+      .open-gift-btn,
+      .fb-cta-btn {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 0.98rem;
+      }
+
+      .letter-body p {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+  <!-- Canvas hạt sáng vàng ấm 4D -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Hiệu ứng ánh sáng ấm khi mở thiệp -->
+  <div id="lightBloom" class="light-bloom" aria-hidden="true"></div>
+
+  <!-- Nhạc nền tiếng Anh Mary's Boy Child (MP3 cục bộ chuẩn + dự phòng an toàn) -->
+  <audio id="bgMusic" loop preload="auto" playsinline>
+    <source src="assets/audio/marys-boy-child.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ==================== MÀN HÌNH THIỆP MỞ ĐẦU (WELCOME OVERLAY) ==================== -->
+  <div id="welcomeOverlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeHeading">
+    <div class="welcome-glow" aria-hidden="true"></div>
+    <div class="welcome-card">
+      <div class="welcome-emblem" aria-hidden="true">✦</div>
+      <div class="welcome-kicker">Món Quà Tri Ân 6 Trang Lộc • Từ Ngân Đỗ</div>
+      <h1 id="welcomeHeading" class="welcome-title">Món quà gửi tặng đến Thầy Tân - Chúc Thầy Tân sức khoẻ</h1>
+      <p class="welcome-subtitle">
+        Kính mời Thầy mở tấm thiệp tri ân nhỏ chứa đựng những kỷ niệm ấm áp, lời chúc bình an và giai điệu ngọt ngào <strong>“Mary’s Boy Child”</strong>.
+      </p>
+      <button id="openGiftBtn" class="open-gift-btn" type="button">
+        <span>✨ Chạm Để Mở Món Quà</span>
+      </button>
+      <div class="welcome-note">
+        <span>🎵 Nhạc nền tiếng Anh: Mary’s Boy Child (Boney M.)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== THANH CÔNG CỤ CỠ CHỮ & NHẠC NỀN ==================== -->
+  <div class="floating-toolbar" role="region" aria-label="Công cụ hiển thị và âm thanh">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button id="fontDownBtn" class="tool-btn" type="button" title="Thu nhỏ cỡ chữ" aria-label="Thu nhỏ cỡ chữ">A-</button>
+      <button id="fontUpBtn" class="tool-btn" type="button" title="Phóng to cỡ chữ" aria-label="Phóng to cỡ chữ">A+</button>
+    </div>
+    <button id="musicToggleBtn" class="tool-btn music-btn muted" type="button" aria-label="Bật hoặc tắt nhạc nền">
+      <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="musicBtnLabel">Mary’s Boy Child</span>
+    </button>
+  </div>
+
+  <!-- ==================== THANH ĐIỀU HƯỚNG 6 TRANG LỘC ==================== -->
+  <nav class="loc-nav" aria-label="Điều hướng 6 Trang Lộc">
+    <div class="loc-nav-inner">
+      <a class="loc-pill active" href="#trang-loc-1">Nhất Lộc · Chào Đón</a>
+      <a class="loc-pill" href="#trang-loc-2">Nhị Lộc · Hành Trình</a>
+      <a class="loc-pill" href="#trang-loc-3">Tam Lộc · Cảm Hứng</a>
+      <a class="loc-pill" href="#trang-loc-ky-niem">Tứ Quý · Kỷ Niệm</a>
+      <a class="loc-pill" href="#trang-loc-5">Ngũ Phúc · Lời Chúc</a>
+      <a class="loc-pill" href="#trang-loc-6">Lục Bảo · Kết Nối</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== TRANG LỘC 1 — CHÀO ĐÓN & CHÂN DUNG TỎA SÁNG ==================== -->
+    <section id="trang-loc-1" class="loc-section">
+      <div class="hero-card reveal">
+        <div>
+          <div class="loc-badge">✦ Trang Lộc Thứ Nhất • Chào Đón &amp; Chân Dung Tỏa Sáng</div>
+          <h2 class="hero-title">
+            Món quà gửi tặng đến <span class="highlight">Thầy Tân</span> - Chúc Thầy Tân sức khoẻ
+          </h2>
+          <p class="hero-intro">
+            Kính gửi <strong>Thầy Tân</strong> — người Thầy đáng kính của mái trường Đại học Bách Khoa TP.HCM. Món quà nhỏ này được gom góp từ những khoảnh khắc đời thường ấm áp nhất của Thầy, như một lời tri ân chân thành gửi chúc Thầy luôn mạnh khỏe, an vui và tỏa sáng mãi cùng năm tháng.
+          </p>
+
+          <div class="hero-meta-chips">
+            <div class="meta-chip">🏛️ Giảng viên ĐH Bách Khoa TP.HCM</div>
+            <div class="meta-chip">🌸 Quê hương Sa Đéc, Đồng Tháp</div>
+            <div class="meta-chip">🎂 Dấu ấn 14/11 ấm tình thầy trò</div>
+          </div>
+
+          <p class="hero-sender-line">
+            Trân trọng kính tặng từ <strong>Ngân Đỗ</strong> — gửi gắm trong <strong>6 Trang Lộc Đại Cát Đại Lợi</strong> cùng giai điệu ấm áp <em>Mary’s Boy Child</em>.
+          </p>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <div class="portrait-art-frame" id="heroTiltFrame">
+            <img class="main-portrait" src="assets/images/hero-portrait.jpg" alt="Chân dung Thầy Tân rạng rỡ bên con trai trong mái ấm gia đình" />
+            <div class="portrait-caption-bar">
+              Thầy Tân (Tan Han)
+              <span class="portrait-caption-sub">Trí Tuệ Bách Khoa • Trái Tim Ấm Áp</span>
+            </div>
+            <div class="bk-crest-badge" title="Biểu tượng Đại học Bách Khoa TP.HCM">
+              <img src="assets/images/avatar-bk.jpg" alt="Biểu tượng Đại học Bách Khoa TP.HCM" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== TRANG LỘC 2 — DẤU ẤN & HÀNH TRÌNH SỐNG ==================== -->
+    <section id="trang-loc-2" class="loc-section">
+      <div class="section-header reveal">
+        <div class="loc-badge">✦ Trang Lộc Thứ Hai • Dấu Ấn &amp; Hành Trình Sống</div>
+        <h2 class="section-title">Từ Giảng Đường Thanh Xuân Đến Người Dẫn Lối Tri Thức</h2>
+        <p class="section-lead">
+          Mỗi bước chân trên hành trình của Thầy Tân đều in đậm sự tận tâm, bản lĩnh học thuật và tấm lòng chân thành với bao thế hệ sinh viên.
+        </p>
+      </div>
+
+      <div class="journey-grid">
+        <div class="vintage-frame-card reveal">
+          <div class="art-mat">
+            <img src="assets/images/moment-04-youth-bk.jpg" alt="Ảnh kỷ niệm Thầy Tân hồi học năm thứ nhất Đại học Bách Khoa" data-lightbox data-caption="“Hình hồi đi học năm thứ nhất Đại học Bách Khoa” — Khởi đầu rạng rỡ của một hành trình dài gắn bó trọn vẹn với mái trường BK TP.HCM." />
+          </div>
+          <div class="vintage-caption">
+            <strong>Ký Ức Năm Nhất Đại Học Bách Khoa</strong>
+            Diện mạo thư sinh, ánh mắt sáng trong ngày đầu bước vào giảng đường — nơi sau này Thầy tiếp tục đứng lớp truyền lửa cho biết bao học trò.
+          </div>
+        </div>
+
+        <div class="milestone-list">
+          <article class="milestone-card reveal">
+            <div class="milestone-tag">Cội Nguồn Quê Hương</div>
+            <h3>Nghĩa Tình Đất Hoa Sa Đéc</h3>
+            <p>
+              Trưởng thành từ vùng đất Sa Đéc hiền hòa, Thầy mang theo sự chân chất, điềm đạm và lòng hiếu khách nồng ấm vào từng câu chuyện đời thường lẫn từng bài giảng trên lớp.
+            </p>
+          </article>
+
+          <article class="milestone-card reveal">
+            <div class="milestone-tag">Sự Nghiệp Trồng Người</div>
+            <h3>Tận Tụy Dưới Mái Trường Bách Khoa TP.HCM</h3>
+            <p>
+              Từ cậu sinh viên năm nhất ĐH Bách Khoa cho đến vai trò Giảng viên (Ho Chi Minh City University of Technology), Thầy chọn biểu tượng <strong>BK TP.HCM</strong> làm ảnh đại diện suốt nhiều năm — minh chứng cho niềm tự hào và tình yêu bền bỉ với nghề giáo.
+            </p>
+          </article>
+
+          <article class="milestone-card reveal">
+            <div class="milestone-tag">Tình Thầy Trò Sâu Nặng</div>
+            <h3>Người Thầy Gần Gũi Được Học Trò Yêu Mến</h3>
+            <p>
+              Thầy luôn trò chuyện tự nhiên, dí dỏm và trìu mến gọi sinh viên là <em>“học trò của tui kute và dễ thương quá”</em>. Cũng chính vì vậy, mỗi dịp sinh nhật 14/11 hay những ngày thường nhật, Thầy luôn nhận về ngập tràn lời chúc sức khỏe và niềm yêu quý từ các thế hệ học trò.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== TRANG LỘC 3 — ĐAM MÊ & NGUỒN CẢM HỨNG ==================== -->
+    <section id="trang-loc-3" class="loc-section">
+      <div class="section-header reveal">
+        <div class="loc-badge">✦ Trang Lộc Thứ Ba • Đam Mê &amp; Nguồn Cảm Hứng</div>
+        <h2 class="section-title">Niềm Vui Giản Dị, Trí Tuệ Sắc Bén &amp; Tinh Thần Lạc Quan</h2>
+        <p class="section-lead">
+          Phía sau những giờ giảng miệt mài là một Thầy Tân thật đời thường: yêu thương gia đình hết mực, thích chinh phục thử thách trí tuệ và luôn biết cách mang lại tiếng cười ấm áp.
+        </p>
+      </div>
+
+      <div class="passion-grid">
+        <article class="passion-card reveal">
+          <div class="passion-img-box">
+            <img src="assets/images/moment-05-puzzle-2048.jpg" alt="Kỷ lục trò chơi trí tuệ 2048 đạt 40.208 điểm của Thầy Tân" data-lightbox data-caption="Kỷ lục 40.208 điểm với hai ô 2048 rực rỡ — Thầy vui vẻ chia sẻ: “Lại win nữa, mình tìm ra công thức rồi”." />
+          </div>
+          <span class="passion-icon">🧩 Tư Duy Bách Khoa</span>
+          <h3>Chinh Phục “Công Thức” 2048</h3>
+          <p>
+            Ngay cả trong phút giây thư giãn, tư duy logic sắc bén của người Thầy Bách Khoa vẫn tỏa sáng: lập kỷ lục <strong>40.208 điểm</strong> với tận hai ô 2048 và hóm hỉnh bật mí <em>“mình tìm ra công thức rồi”</em>.
+          </p>
+        </article>
+
+        <article class="passion-card reveal">
+          <div class="passion-img-box">
+            <img src="assets/images/cover-cat.jpg" alt="Ảnh bìa chú mèo dễ thương của Thầy Tân năm 2024" data-lightbox data-caption="Ảnh bìa Facebook dễ thương (02/05/2024) kèm câu đùa nhẹ nhàng của Thầy: “Trời nóng quá đó mà”." />
+          </div>
+          <span class="passion-icon">☀️ Năng Lượng Tích Cực</span>
+          <h3>Hóm Hỉnh &amp; Lạc Quan Yêu Đời</h3>
+          <p>
+            Giữa những ngày nắng nóng hay bộn bề công việc, Thầy vẫn giữ nét hài hước nhẹ nhàng — từ chú mèo béo đáng yêu <em>“trời nóng quá đó mà”</em> đến những lời bông đùa khiến học trò bật cười sảng khoái.
+          </p>
+        </article>
+
+        <article class="passion-card reveal">
+          <div class="passion-img-box">
+            <img src="assets/images/moment-07-thien-phuc.jpg" alt="Khoảnh khắc dễ thương của bé Thiên Phúc con trai Thầy Tân" data-lightbox data-caption="Bé Thiên Phúc (Bảo Chấn) rạng rỡ giơ tay chiến thắng — niềm tự hào và nguồn hạnh phúc lớn nhất của Thầy Tân." />
+          </div>
+          <span class="passion-icon">🏡 Điểm Tựa Bình An</span>
+          <h3>Tình Yêu Thương Gia Đình Ấm Áp</h3>
+          <p>
+            Nguồn cảm hứng dịu dàng nhất của Thầy chính là mái ấm gia đình — nơi lưu giữ từng nụ cười, từng bước trưởng thành đáng yêu của cậu con trai <strong>Thiên Phúc (Bảo Chấn)</strong> qua từng mùa xuân sum vầy.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== TRANG LỘC KỶ NIỆM — NHỮNG KHOẢNH KHẮC ĐÁNG NHỚ ==================== -->
+    <section id="trang-loc-ky-niem" class="loc-section">
+      <div class="section-header reveal">
+        <div class="loc-badge">✦ Trang Lộc Tứ Quý • Những Khoảnh Khắc Đáng Nhớ</div>
+        <h2 class="section-title">Phòng Trưng Bày Kỷ Niệm Sáng Mãi Cùng Thời Gian</h2>
+        <p class="section-lead">
+          Sáu bức ảnh kỷ niệm trân quý từ trang cá nhân của Thầy đã được phục hồi làm nét tự nhiên và đặt trang trọng trong khung tranh nghệ thuật. Chạm vào từng khung ảnh để ngắm trọn vẹn hơn.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item reveal">
+          <div class="smart-frame">
+            <img src="assets/images/moment-01-vietnam-flag.jpg" alt="Thầy Tân và con trai Bảo Chấn mặc áo cờ đỏ sao vàng" data-lightbox data-caption="“Đi quẩy đây.kaka” (23/01/2018) — Thầy Tân cùng con trai Bảo Chấn rực rỡ áo cờ đỏ sao vàng, nhận hàng trăm lượt yêu thích từ học trò." />
+            <span class="zoom-hint">Xem rõ</span>
+          </div>
+          <figcaption class="gallery-meta">
+            <div class="gallery-date">23 • 01 • 2018</div>
+            <h3>Rực Rỡ Sắc Cờ Đỏ Sao Vàng</h3>
+            <p>Khoảnh khắc cổ vũ cuồng nhiệt, trẻ trung bên bé Bảo Chấn — khiến bao học trò thích thú bình luận: <em>“Chời ơi thầy dễ thương quá!”</em>.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal">
+          <div class="smart-frame">
+            <img src="assets/images/moment-02-birthday-cake.jpg" alt="Bánh sinh nhật Happy Birthday Thầy Tân 14.11.2017" data-lightbox data-caption="Chiếc bánh sinh nhật “Happy Birthday Thầy Tân 14.11.2017” — Dấu ấn ấm áp giữa hàng chục lời chúc sức khỏe và bình an từ học trò." />
+            <span class="zoom-hint">Xem rõ</span>
+          </div>
+          <figcaption class="gallery-meta">
+            <div class="gallery-date">14 • 11 • 2017</div>
+            <h3>Ngọt Ngào Ngày Sinh Nhật Thầy</h3>
+            <p>Chiếc bánh kem xinh xắn ghi dấu tình cảm mến yêu cùng bao lời chúc chân thành: <em>“Chúc Thầy nhiều sức khoẻ &amp; luôn vui”</em>.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal">
+          <div class="smart-frame">
+            <img src="assets/images/moment-03-family-tet.jpg" alt="Thầy Tân và con trai Thiên Phúc trong phòng khách ấm cúng ngày Tết" data-lightbox data-caption="Thầy Tân bên con trai Thiên Phúc trong không gian mái ấm ngày Xuân — bình dị, chỉn chu và tràn đầy hơi ấm gia đình." />
+            <span class="zoom-hint">Xem rõ</span>
+          </div>
+          <figcaption class="gallery-meta">
+            <div class="gallery-date">Mùa Xuân Gia Đình</div>
+            <h3>Mái Ấm Sum Vầy An Khang</h3>
+            <p>Hình ảnh hai cha con rạng rỡ trong phòng khách rực sắc hoa xuân — lưu giữ nét bình yên và hạnh phúc trọn vẹn của gia đình Thầy.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal">
+          <div class="smart-frame">
+            <img src="assets/images/moment-04-youth-bk.jpg" alt="Ảnh chân dung Thầy Tân năm nhất Đại học Bách Khoa" data-lightbox data-caption="“Hình hồi đi học năm thứ nhất ĐHBK” — Bức ảnh thanh xuân quý giá đã được khử mờ, giữ vẹn nguyên ánh mắt điềm đạm, trí thức." />
+            <span class="zoom-hint">Xem rõ</span>
+          </div>
+          <figcaption class="gallery-meta">
+            <div class="gallery-date">Ký Ức Bách Khoa</div>
+            <h3>Thanh Xuân Năm Nhất Giảng Đường</h3>
+            <p>Gương mặt hiền hòa, thư sinh ngày đầu bước vào mái trường Bách Khoa — khởi nguồn của biết bao cống hiến thầm lặng cho sự nghiệp giáo dục.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal">
+          <div class="smart-frame">
+            <img src="assets/images/moment-06-tet-flowers.jpg" alt="Bình hoa cúc dại ngày Tết hóm hỉnh của Thầy Tân" data-lightbox data-caption="“Thưởng tết.hihi” (06/01/2018) — Một góc nhìn cực kỳ duyên dáng, dí dỏm mang lại tiếng cười nhẹ nhàng những ngày giáp Tết." />
+            <span class="zoom-hint">Xem rõ</span>
+          </div>
+          <figcaption class="gallery-meta">
+            <div class="gallery-date">06 • 01 • 2018</div>
+            <h3>Nụ Cười Dí Dỏm Ngày Đầu Năm</h3>
+            <p>Cành hoa cúc dại trắng tinh khôi đặt trong lời bông đùa <em>“Thưởng tết.hihi”</em> — nét vui tính mộc mạc rất riêng của Thầy Tân.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal">
+          <div class="smart-frame">
+            <img src="assets/images/avatar-bk.jpg" alt="Huy hiệu Đại học Bách Khoa TP.HCM - Ảnh đại diện Facebook Thầy Tân" data-lightbox data-caption="Biểu tượng BK TP.HCM — Ảnh đại diện trang cá nhân thể hiện tình yêu và niềm tự hào sâu sắc của Thầy với Đại học Bách Khoa TP.HCM." />
+            <span class="zoom-hint">Xem rõ</span>
+          </div>
+          <figcaption class="gallery-meta">
+            <div class="gallery-date">Niềm Tự Hào Nghề Giáo</div>
+            <h3>Dấu Ấn Mái Trường Bách Khoa</h3>
+            <p>Huy hiệu xanh thân thuộc gắn liền với trang cá nhân của Thầy — biểu trưng cho trí tuệ, sự chuẩn mực và hành trình gieo hạt tri thức bền bỉ.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== TRANG LỘC 5 — LỜI CHÚC TRI ÂN CHÂN THÀNH ==================== -->
+    <section id="trang-loc-5" class="loc-section">
+      <div class="section-header reveal">
+        <div class="loc-badge">✦ Trang Lộc Thứ Năm • Ngũ Phúc &amp; Lời Chúc Tri Ân</div>
+        <h2 class="section-title">Bức Thư Gửi Trọn Tấm Lòng Kính Quý</h2>
+      </div>
+
+      <article class="letter-wrapper reveal">
+        <div class="letter-salutation">Kính gửi Thầy Tân đáng kính,</div>
+        <div class="letter-body">
+          <p>
+            Giữa nhịp sống hối hả của những ngày thường nhật, em xin phép được gửi đến Thầy món quà tinh thần nhỏ bé này như một lời hỏi thăm ấm áp và lời tri ân sâu sắc nhất.
+          </p>
+          <p>
+            Nhìn lại những khoảnh khắc giản dị mà chân thành trên hành trình của Thầy — từ cậu sinh viên năm nhất Đại học Bách Khoa đầy hoài bão đến người Thầy tận tâm trên giảng đường, từ những nụ cười hóm hỉnh cùng học trò đến giây phút sum vầy đầm ấm bên gia đình — em càng thêm trân quý nguồn năng lượng tử tế, điềm đạm và lạc quan mà Thầy luôn lan tỏa.
+          </p>
+          <p>
+            Kính chúc Thầy Tân bước qua mỗi ngày mới đều thật <strong>dồi dào sức khỏe</strong>, thân tâm an lạc, trí tuệ luôn sáng trong và giữ mãi nụ cười tươi ấm áp. Chúc công việc giảng dạy của Thầy luôn thuận lợi, gặt hái thật nhiều niềm vui bên các thế hệ học trò, và chúc mái ấm gia đình Thầy lúc nào cũng ngập tràn tiếng cười, bình an và hạnh phúc viên mãn.
+          </p>
+        </div>
+
+        <div class="blessing-trio">
+          <div class="blessing-box">
+            <strong>🌿 Sức Khỏe Dồi Dào</strong>
+            <span>Thân khỏe tâm an, tràn đầy sinh lực mỗi ngày</span>
+          </div>
+          <div class="blessing-box">
+            <strong>✨ Tâm An Trí Sáng</strong>
+            <span>Mãi vững vàng ngọn lửa trí tuệ &amp; niềm vui nghề giáo</span>
+          </div>
+          <div class="blessing-box">
+            <strong>🏡 Gia Đạo Bình An</strong>
+            <span>Hạnh phúc sum vầy, vạn sự cát tường như ý</span>
+          </div>
+        </div>
+
+        <div class="letter-signature">
+          <div class="sign-label">Trân trọng kính chúc Thầy,</div>
+          <div class="sign-name">Ngân Đỗ</div>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== TRANG LỘC 6 — KẾT NỐI FACEBOOK & LỜI HẸN ==================== -->
+    <section id="trang-loc-6" class="loc-section">
+      <div class="connect-card reveal">
+        <div class="loc-badge">✦ Trang Lộc Thứ Sáu • Lục Bảo Kết Nối &amp; Lời Hẹn</div>
+        <h2 class="section-title">Giữ Mãi Nhịp Cầu Yêu Thương &amp; Bình An</h2>
+        <p class="section-lead">
+          Cảm ơn Thầy Tân đã dành thời gian mở món quà nhỏ này. Kính chúc Thầy luôn mạnh khỏe, an vui và có thật nhiều khoảnh khắc rực rỡ phía trước. Hẹn gặp lại Thầy trong những nụ cười và lời chúc tốt đẹp nhất!
+        </p>
+
+        <a
+          id="fbConnectBtn"
+          class="fb-cta-btn"
+          href="https://www.facebook.com/tan.han.9047"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>🌐 Kết Nối Facebook Chính Chủ Của Thầy</span>
+        </a>
+
+        <div class="connect-secondary-actions">
+          <a class="ghost-btn" href="#trang-loc-1">⬆️ Xem Lại Từ Đầu</a>
+          <button id="replayMusicBtn" class="ghost-btn" type="button">🎵 Bật / Tắt Nhạc “Mary’s Boy Child”</button>
+        </div>
+
+        <div class="footer-sign">
+          Món quà gửi tặng đến Thầy Tân - Chúc Thầy Tân sức khoẻ • Trân trọng gửi tặng bởi <strong>Ngân Đỗ</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox xem ảnh phóng lớn -->
+  <div id="lightboxModal" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm phóng lớn">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Đóng cửa sổ xem ảnh">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const overlay = document.getElementById('welcomeOverlay');
+      const openBtn = document.getElementById('openGiftBtn');
+      const bloom = document.getElementById('lightBloom');
+      const audio = document.getElementById('bgMusic');
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const replayMusicBtn = document.getElementById('replayMusicBtn');
+      const musicBtnLabel = document.getElementById('musicBtnLabel');
+      const fontDownBtn = document.getElementById('fontDownBtn');
+      const fontUpBtn = document.getElementById('fontUpBtn');
+
+      let isPlaying = false;
+      let fontScale = 1.0;
+
+      /* ---------- 1. Nhạc nền Mary's Boy Child với fade-in dịu êm ---------- */
+      function updateMusicUI(playing) {
+        isPlaying = playing;
+        if (playing) {
+          musicToggleBtn.classList.remove('muted');
+          musicBtnLabel.textContent = 'Đang phát nhạc';
+        } else {
+          musicToggleBtn.classList.add('muted');
+          musicBtnLabel.textContent = 'Bật nhạc nền';
+        }
+      }
+
+      function fadeInAudio(targetVol = 0.65, durationMs = 1400) {
+        audio.volume = 0.08;
+        const steps = 20;
+        const stepTime = durationMs / steps;
+        const inc = (targetVol - 0.08) / steps;
+        let current = 0;
+        const timer = setInterval(() => {
+          current++;
+          audio.volume = Math.min(targetVol, audio.volume + inc);
+          if (current >= steps || audio.paused) clearInterval(timer);
+        }, stepTime);
+      }
+
+      function startMusic() {
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              fadeInAudio(0.65, 1400);
+              updateMusicUI(true);
+            })
+            .catch(() => {
+              updateMusicUI(false);
+            });
+        }
+      }
+
+      function toggleMusic() {
+        if (!audio.paused) {
+          audio.pause();
+          updateMusicUI(false);
+        } else {
+          startMusic();
+        }
+      }
+
+      /* ---------- 2. Mở thiệp Welcome Overlay ---------- */
+      openBtn.addEventListener('click', () => {
+        bloom.classList.add('active');
+        startMusic();
+        setTimeout(() => {
+          overlay.classList.add('opened');
+          body.classList.remove('locked');
+          // Kích hoạt hiển thị ngay phần đầu
+          document.querySelectorAll('#trang-loc-1 .reveal').forEach(el => el.classList.add('visible'));
+        }, 260);
+        setTimeout(() => {
+          bloom.classList.remove('active');
+        }, 1050);
+      });
+
+      musicToggleBtn.addEventListener('click', toggleMusic);
+      replayMusicBtn.addEventListener('click', toggleMusic);
+
+      /* ---------- 3. Phóng to / Thu nhỏ cỡ chữ (A- / A+) ---------- */
+      function applyFontScale() {
+        document.documentElement.style.setProperty('--font-scale', fontScale.toFixed(2));
+      }
+
+      fontUpBtn.addEventListener('click', () => {
+        fontScale = Math.min(1.38, +(fontScale + 0.08).toFixed(2));
+        applyFontScale();
+      });
+
+      fontDownBtn.addEventListener('click', () => {
+        fontScale = Math.max(0.84, +(fontScale - 0.08).toFixed(2));
+        applyFontScale();
+      });
+
+      /* ---------- 4. Hiệu ứng nghiêng 3D nhẹ cho khung chân dung Hero ---------- */
+      const heroFrame = document.getElementById('heroTiltFrame');
+      if (heroFrame && window.matchMedia('(pointer: fine)').matches) {
+        heroFrame.addEventListener('mousemove', (e) => {
+          const r = heroFrame.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          heroFrame.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 9}deg) translateY(-2px)`;
+        });
+        heroFrame.addEventListener('mouseleave', () => {
+          heroFrame.style.transform = 'rotateY(0deg) rotateX(0deg) translateY(0)';
+        });
+      }
+
+      /* ---------- 5. Scroll Reveal & Active Nav Pill ---------- */
+      const reveals = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      reveals.forEach((el) => revealObserver.observe(el));
+
+      const sections = document.querySelectorAll('section.loc-section');
+      const navPills = document.querySelectorAll('.loc-pill');
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navPills.forEach((pill) => {
+                pill.classList.toggle('active', pill.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      sections.forEach((sec) => sectionObserver.observe(sec));
+
+      /* ---------- 6. Lightbox xem ảnh nghệ thuật phóng lớn ---------- */
+      const lbModal = document.getElementById('lightboxModal');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCaption = document.getElementById('lightboxCaption');
+      const lbClose = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('img[data-lightbox]').forEach((img) => {
+        img.addEventListener('click', () => {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCaption.textContent = img.getAttribute('data-caption') || img.alt || '';
+          lbModal.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        lbModal.classList.remove('open');
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbModal.addEventListener('click', (e) => {
+        if (e.target === lbModal) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      /* ---------- 7. Hạt sáng ánh nắng 4D nhẹ nhàng (tiết kiệm CPU/RAM) ---------- */
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function initParticles() {
+        const count = window.innerWidth < 680 ? 18 : 34;
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.6 + 1.1,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.32 + 0.12),
+          alpha: Math.random() * 0.45 + 0.18,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += 0.015;
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+          const a = p.alpha * (0.7 + 0.3 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 165, 72, ${a.toFixed(3)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(drawParticles);
+      }
+
+      if (!reduceMotion) {
+        resizeCanvas();
+        initParticles();
+        drawParticles();
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          initParticles();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
